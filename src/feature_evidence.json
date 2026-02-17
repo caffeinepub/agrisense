@@ -1,0 +1,309 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-mobile-first-app-shell-with-bottom-tab-navigation-containing-exactly-these-tabs-home-monitor-scan-advisory-profile-use-icon-based-navigation-and-keep-the-ui-minimal-with-large-readable-typography-suitable-for-rural-usability",
+      "featureTitle": "Implement a mobile-first app shell with bottom tab navigation containing exactly these tabs: Home, Monitor, Scan, Advisory, Profile. Use icon-based navigation and keep the UI minimal with large, readable typography suitable for rural usability.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-modern-agritech-visual-theme-across-all-screens-using-green-and-earth-tone-colors-clean-spacing-and-a-professional-product-like-feel-not-a-student-project-aesthetic",
+      "featureTitle": "Apply a cohesive, modern AgriTech visual theme across all screens using green and earth-tone colors, clean spacing, and a professional product-like feel (not a student-project aesthetic).",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-smart-dashboard-home-screen-showing-cards-for-soil-moisture-temperature-humidity-weather-forecast-irrigation-alert-and-recommended-crop-plus-a-clear-farm-health-score-indicator-and-color-coded-alerts-green-orange-red",
+      "featureTitle": "Create the Smart Dashboard (Home) screen showing cards for Soil Moisture %, Temperature & Humidity, Weather Forecast, Irrigation Alert, and Recommended Crop, plus a clear “Farm Health Score” indicator and color-coded alerts (Green/Orange/Red).",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/DashboardCard.tsx",
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/screens/HomeScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-live-farm-monitor-screen-with-a-real-time-style-sensor-layout-that-displays-last-updated-timestamps-and-uses-simple-charts-or-progress-bars-for-key-metrics-e-g-soil-moisture-temperature-humidity",
+      "featureTitle": "Create the Live Farm Monitor screen with a real-time-style sensor layout that displays last updated timestamps and uses simple charts or progress bars for key metrics (e.g., soil moisture, temperature, humidity).",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/MetricProgress.tsx",
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/screens/MonitorScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-ai-crop-recommendation-screen-with-input-fields-for-soil-type-dropdown-water-availability-season-and-land-size-and-render-an-output-card-showing-best-crop-suitability-score-expected-yield-and-risk-level-after-submission",
+      "featureTitle": "Create the AI Crop Recommendation screen with input fields for Soil Type (dropdown), Water Availability, Season, and Land Size, and render an output card showing Best Crop, Suitability Score (%), Expected Yield, and Risk Level after submission.",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/hooks/useAgriMutations.ts",
+        "frontend/src/screens/AdvisoryScreen.tsx",
+        "frontend/src/screens/advisory/CropRecommendationPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-disease-detection-scan-screen-allowing-users-to-upload-an-image-or-capture-a-photo-device-camera-when-supported-display-disease-name-confidence-level-treatment-suggestions-and-preventive-measures-for-the-analyzed-image",
+      "featureTitle": "Create the Disease Detection (Scan) screen allowing users to upload an image or capture a photo (device camera when supported). Display Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures for the analyzed image.",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/CameraCapture.tsx",
+        "frontend/src/hooks/useAgriMutations.ts",
+        "frontend/src/screens/ScanScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-smart-irrigation-advisor-screen-showing-irrigation-recommendations-derived-from-soil-moisture-and-weather-including-an-alert-message-such-as-irrigation-not-required-for-the-next-48-hours-when-applicable",
+      "featureTitle": "Create the Smart Irrigation Advisor screen showing irrigation recommendations derived from soil moisture and weather, including an alert message such as “Irrigation not required for the next 48 hours.” when applicable.",
+      "files": [
+        "frontend/src/hooks/useAgriMutations.ts",
+        "frontend/src/screens/AdvisoryScreen.tsx",
+        "frontend/src/screens/advisory/IrrigationAdvisorPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-weather-intelligence-screen-with-a-7-day-forecast-layout-highlight-extreme-conditions-and-translate-forecasts-into-actionable-advice-e-g-rain-warnings-heat-precautions",
+      "featureTitle": "Create the Weather Intelligence screen with a 7-day forecast layout, highlight extreme conditions, and translate forecasts into actionable advice (e.g., rain warnings, heat precautions).",
+      "files": [
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/screens/AdvisoryScreen.tsx",
+        "frontend/src/screens/advisory/WeatherIntelligencePanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-alerts-center-screen-showing-a-push-notification-style-list-of-alerts-including-examples-such-as-high-fungal-risk-heavy-rain-warning-and-ideal-sowing-window-and-support-alert-severity-coloring-green-orange-red",
+      "featureTitle": "Create the Alerts Center screen showing a push-notification-style list of alerts including examples such as “High fungal risk”, “Heavy rain warning”, and “Ideal sowing window”, and support alert severity coloring (Green/Orange/Red).",
+      "files": [
+        "frontend/src/components/AlertListItem.tsx",
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/screens/AdvisoryScreen.tsx",
+        "frontend/src/screens/advisory/AlertsCenterPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-onboarding-flow-that-runs-on-first-use-to-set-up-a-farm-profile-farm-name-location-text-field-primary-crop-land-size-soil-type-irrigation-type-and-expose-the-farm-profile-for-viewing-editing-under-the-profile-tab",
+      "featureTitle": "Implement an onboarding flow that runs on first use to set up a Farm Profile (farm name, location text field, primary crop, land size, soil type, irrigation type), and expose the Farm Profile for viewing/editing under the Profile tab.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/hooks/useFarmProfile.ts",
+        "frontend/src/screens/OnboardingScreen.tsx",
+        "frontend/src/screens/ProfileScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-offline-data-indicator-in-the-app-shell-that-reflects-connectivity-and-data-freshness-e-g-online-offline-plus-last-synced-and-cache-the-most-recent-fetched-data-locally-so-key-screens-still-show-the-last-known-values-when-offline",
+      "featureTitle": "Add an offline data indicator in the app shell that reflects connectivity and data freshness (e.g., Online/Offline plus “Last synced: …”), and cache the most recent fetched data locally so key screens still show the last-known values when offline.",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/OfflineIndicator.tsx",
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/hooks/useConnectivity.ts",
+        "frontend/src/utils/localCache.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-voice-assistant-button-floating-action-button-that-enables-basic-hands-free-interaction-using-on-device-browser-speech-capabilities-start-stop-listening-and-populate-relevant-fields-or-navigate-to-key-tabs-using-a-small-set-of-supported-voice-commands",
+      "featureTitle": "Add a voice assistant button (floating action button) that enables basic hands-free interaction using on-device browser speech capabilities: start/stop listening and populate relevant fields or navigate to key tabs using a small set of supported voice commands.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/VoiceAssistantFab.tsx",
+        "frontend/src/hooks/useVoiceAssistant.ts",
+        "frontend/src/screens/advisory/CropRecommendationPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-up-the-frontend-screens-to-the-backend-apis-using-react-query-or-equivalent-template-data-fetching-pattern-with-loading-empty-and-error-states-and-ensure-all-user-facing-text-is-in-english",
+      "featureTitle": "Wire up the frontend screens to the backend APIs using React Query (or equivalent template data-fetching pattern) with loading, empty, and error states, and ensure all user-facing text is in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/hooks/useAgriMutations.ts",
+        "frontend/src/hooks/useAgriQueries.ts",
+        "frontend/src/screens/AdvisoryScreen.tsx",
+        "frontend/src/screens/HomeScreen.tsx",
+        "frontend/src/screens/MonitorScreen.tsx",
+        "frontend/src/screens/ProfileScreen.tsx",
+        "frontend/src/screens/ScanScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

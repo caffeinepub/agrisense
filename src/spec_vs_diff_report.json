@@ -1,0 +1,104 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T13:55:41.910Z",
+  "summary": "Diff adds a new Motoko backend actor (truncated) plus a mobile-first React app shell with 5-tab bottom navigation, green/earth-tone theming, offline indicator with local caching + polling via React Query, onboarding gate, camera capture component, and a voice-assistant FAB. However, Weather Intelligence and Alerts Center screens are not evidenced as implemented/accessible, advisory/crop-recommendation inputs don’t match the BuildRequest, and voice commands don’t populate advisory fields.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "AI Crop Recommendation screen must have inputs for Soil Type (dropdown), Water Availability, Season, Land Size and show output (Best Crop, Suitability Score %, Expected Yield, Risk Level) with validation.",
+      "reason": "The only evidenced advisory input model and mutation wiring uses a different schema (soilMoisture/temperature/humidity/weatherForecast/cropType/diseaseSymptoms). No evidence of the required form fields, validation, or output card fields matching the acceptance criteria.",
+      "evidence": [
+        "backend/main.mo (AdvisoryInput type)",
+        "frontend/src/hooks/useAgriMutations.ts (generateCropSelectionRecommendation uses AdvisoryInput)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Weather Intelligence screen with 7-day forecast layout, extreme-condition highlighting, and actionable advice.",
+      "reason": "Data fetching for weather exists, but there is no evidence of a Weather screen component or any navigation path to a dedicated 7-day forecast UI.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx (only renders Home/Monitor/Scan/Advisory/Profile)",
+        "frontend/src/hooks/useAgriQueries.ts (weather query only)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Alerts Center screen showing a push-notification-style list including example alerts (“High fungal risk”, “Heavy rain warning”, “Ideal sowing window”) with severity coloring.",
+      "reason": "Alert list item UI components and alerts query exist, but there is no evidence of an Alerts Center screen or any navigation path to it, nor evidence that the required example alert types are present in mock/backend data.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx (no Alerts tab/screen)",
+        "frontend/src/components/AlertListItem.tsx",
+        "frontend/src/hooks/useAgriQueries.ts (alerts query)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Voice assistant must support navigating to key tabs AND filling at least one advisory input field (e.g., Season).",
+      "reason": "Voice assistant implementation supports navigation commands only; no evidence it can populate any advisory input field.",
+      "evidence": [
+        "frontend/src/components/VoiceAssistantFab.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Mandatory authentication gate using Internet Identity before accessing the app (AuthGate shown when not authenticated).",
+      "reason": "BuildRequest does not require authentication/login gating; it only specifies onboarding for farm profile on first use.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Backend access-control/authorization system initialization and secret admin-token initialization via URL parameter (caffeineAdminToken).",
+      "reason": "BuildRequest does not request role-based access control, admin permissions, or secret-token initialization.",
+      "evidence": [
+        "backend/main.mo (AccessControl/MixinAuthorization usage)",
+        "frontend/src/hooks/useActor.ts (calls _initializeAccessControlWithSecret with caffeineAdminToken)"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AlertBadge.tsx",
+    "frontend/src/components/AlertListItem.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/AuthGate.tsx",
+    "frontend/src/components/CameraCapture.tsx",
+    "frontend/src/components/DashboardCard.tsx",
+    "frontend/src/components/MetricProgress.tsx",
+    "frontend/src/components/OfflineIndicator.tsx",
+    "frontend/src/components/VoiceAssistantFab.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAgriMutations.ts",
+    "frontend/src/hooks/useAgriQueries.ts",
+    "frontend/src/hooks/useConnectivity.ts",
+    "frontend/src/hooks/useFarmProfile.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useVoiceAssistant.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/AdvisoryScreen.tsx",
+    "frontend/src/screens/HomeScreen.tsx",
+    "frontend/src/screens/MonitorScreen.tsx",
+    "frontend/src/screens/OnboardingScreen.tsx",
+    "frontend/src/screens/ProfileScreen.tsx",
+    "frontend/src/screens/ScanScreen.tsx",
+    "frontend/src/screens/advisory/AlertsCenterPanel.tsx",
+    "frontend/src/screens/advisory/CropRecommendationPanel.tsx",
+    "frontend/src/screens/advisory/IrrigationAdvisorPanel.tsx",
+    "frontend/src/screens/advisory/WeatherIntelligencePanel.tsx",
+    "frontend/src/utils/localCache.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

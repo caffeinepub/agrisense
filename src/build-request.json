@@ -1,0 +1,285 @@
+{
+  "kind": "build_request",
+  "title": "Mobile-first Smart Farming dashboard with monitoring, advisory, scanning, and onboarding",
+  "projectName": "AgriSense",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a mobile-first app shell with bottom tab navigation containing exactly these tabs: Home, Monitor, Scan, Advisory, Profile. Use icon-based navigation and keep the UI minimal with large, readable typography suitable for rural usability.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Navigation Structure:\n\nBottom navigation bar with:\n\nHome\n\nMonitor\n\nScan\n\nAdvisory\n\nProfile",
+          "Design Requirements:\n\nMinimal and modern layout\n\nLarge readable fonts for rural usability\n\nIcon-based navigation\n\nMaximum 4–5 tabs\n\nAvoid clutter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On mobile viewport widths, a fixed bottom navigation bar is present with 5 tabs: Home, Monitor, Scan, Advisory, Profile.",
+        "Each tab has an icon and English label; active tab is clearly highlighted.",
+        "Navigation does not exceed 5 tabs and avoids crowded layouts (no dense sidebars or multi-row nav)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Apply a cohesive, modern AgriTech visual theme across all screens using green and earth-tone colors, clean spacing, and a professional product-like feel (not a student-project aesthetic).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The app should have a clean, professional UI using green and earth-tone colors to reflect agriculture.",
+          "The final design should look like a scalable AgriTech product rather than a student project."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens use a consistent color palette dominated by greens and earth tones (no blue/purple primary theme).",
+        "Typography and spacing are consistent across screens; components look like a single cohesive product.",
+        "Alert colors consistently map to Green=Safe, Orange=Attention, Red=Critical across the app."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create the Smart Dashboard (Home) screen showing cards for Soil Moisture %, Temperature & Humidity, Weather Forecast, Irrigation Alert, and Recommended Crop, plus a clear “Farm Health Score” indicator and color-coded alerts (Green/Orange/Red).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "1. Smart Dashboard (Home Screen)\n\nDisplay cards for:\n\nSoil Moisture %\n\nTemperature & Humidity\n\nWeather Forecast\n\nIrrigation Alert\n\nRecommended Crop\n\nInclude a “Farm Health Score” indicator.\n\nShow color-coded alerts (Green = Safe, Orange = Attention, Red = Critical)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home screen shows at least 5 distinct cards matching the requested categories.",
+        "A Farm Health Score indicator is visible and updates based on available data (mock or computed).",
+        "At least one alert example is shown with the correct color semantics (Green/Orange/Red)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create the Live Farm Monitor screen with a real-time-style sensor layout that displays last updated timestamps and uses simple charts or progress bars for key metrics (e.g., soil moisture, temperature, humidity).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "2. Live Farm Monitor\n\nReal-time sensor data layout.\n\nShow last updated timestamp.\n\nUse simple charts or progress bars."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Monitor screen displays sensor readings with a visible last-updated timestamp.",
+        "Sensor readings are visualized using progress bars and/or simple charts.",
+        "Data refresh behavior is implemented via polling (not websockets) and is visible via timestamp changes when online."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create the AI Crop Recommendation screen with input fields for Soil Type (dropdown), Water Availability, Season, and Land Size, and render an output card showing Best Crop, Suitability Score (%), Expected Yield, and Risk Level after submission.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "3. AI Crop Recommendation\n\nInput fields:\n\nSoil Type (Dropdown)\n\nWater Availability\n\nSeason\n\nLand Size\n\nOutput card showing:\n\nBest Crop\n\nSuitability Score (%\n\nExpected Yield\n\nRisk Level"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required input fields are present and usable on mobile.",
+        "Submitting the form displays an output card with Best Crop, Suitability Score (%), Expected Yield, and Risk Level.",
+        "Validation prevents empty submission (at minimum, Soil Type and Season must be selected)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create the Disease Detection (Scan) screen allowing users to upload an image or capture a photo (device camera when supported). Display Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures for the analyzed image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "4. Disease Detection\n\nAllow users to upload or capture a crop image.\n\nDisplay:\n\nDisease Name\n\nConfidence Level\n\nTreatment Suggestions\n\nPreventive Measures"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Scan screen supports selecting an image from device storage and provides camera capture on supported browsers/devices.",
+        "After analysis (mocked or backend-provided), results show Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures in English.",
+        "UI handles the empty state (no image selected) and loading state (analysis in progress)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create the Smart Irrigation Advisor screen showing irrigation recommendations derived from soil moisture and weather, including an alert message such as “Irrigation not required for the next 48 hours.” when applicable.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "5. Smart Irrigation Advisor\n\nShow recommendations based on soil moisture and weather.\n\nExample alert: “Irrigation not required for the next 48 hours.”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Irrigation screen displays a primary recommendation message and supporting details (e.g., reason and timeframe).",
+        "When conditions indicate no irrigation, the exact example phrasing (or a very close English equivalent) is shown.",
+        "Recommendation severity uses the same Green/Orange/Red semantics as the rest of the app."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create the Weather Intelligence screen with a 7-day forecast layout, highlight extreme conditions, and translate forecasts into actionable advice (e.g., rain warnings, heat precautions).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "6. Weather Intelligence\n\n7-day forecast layout.\n\nHighlight extreme conditions.\n\nConvert forecasts into actionable advice."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weather screen displays a 7-day forecast list/grid with day, condition, and key values (e.g., high/low temps and precipitation).",
+        "Extreme conditions are visually highlighted (e.g., heat, heavy rain, storms).",
+        "At least one actionable advice card/list is produced from forecast data in English."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create the Alerts Center screen showing a push-notification-style list of alerts including examples such as “High fungal risk”, “Heavy rain warning”, and “Ideal sowing window”, and support alert severity coloring (Green/Orange/Red).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "7. Alerts Center\n\nPush notification-style list.\n\nExamples:\n\nHigh fungal risk\n\nHeavy rain warning\n\nIdeal sowing window"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Alerts screen displays a list styled like notifications (title, brief description, timestamp).",
+        "The three example alert types are present in sample/mock data.",
+        "Each alert item shows severity via color and/or icon consistent with the app alert system."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement an onboarding flow that runs on first use to set up a Farm Profile (farm name, location text field, primary crop, land size, soil type, irrigation type), and expose the Farm Profile for viewing/editing under the Profile tab.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Farm profile setup during onboarding"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On first load (no saved profile), the user is routed into onboarding and cannot access the main tabs until completing or skipping explicitly.",
+        "Farm profile fields can be saved and later edited from Profile.",
+        "Profile shows a clear summary of the current farm profile in English."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add an offline data indicator in the app shell that reflects connectivity and data freshness (e.g., Online/Offline plus “Last synced: …”), and cache the most recent fetched data locally so key screens still show the last-known values when offline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Extra Smart Features:\n\nVoice assistant button\n\nOffline data indicator"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible indicator shows Online vs Offline state and a last-synced timestamp.",
+        "When the browser is offline, the app continues to render the last-known dashboard/monitor/weather/alerts values from local cache (with a clear offline state).",
+        "When connectivity is restored, data refreshes and last-synced updates."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add a voice assistant button (floating action button) that enables basic hands-free interaction using on-device browser speech capabilities: start/stop listening and populate relevant fields or navigate to key tabs using a small set of supported voice commands.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Extra Smart Features:\n\nVoice assistant button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A persistent voice assistant button is available from the main app shell.",
+        "Tapping toggles listening state with clear UI feedback.",
+        "At minimum, voice commands support navigating to Home/Monitor/Scan/Advisory/Profile and filling at least one advisory input field (e.g., Season)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement a single Motoko backend actor that provides typed APIs for: reading current sensor metrics, listing alerts, returning a 7-day weather forecast, generating an irrigation recommendation, generating a crop recommendation from the advisory inputs, storing/loading a farm profile, and accepting a disease-scan request (returning a mocked analysis result).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build an AI-powered farm management platform that integrates real-time sensor monitoring, crop advisory, disease detection, irrigation guidance, and weather intelligence into a single dashboard.",
+          "Allow users to upload or capture a crop image.\n\nDisplay:\n\nDisease Name\n\nConfidence Level\n\nTreatment Suggestions\n\nPreventive Measures",
+          "Farm profile setup during onboarding"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes callable methods for sensors, alerts, weather forecast, irrigation advice, crop recommendation, farm profile save/load, and disease scan result.",
+        "All responses are stable and deterministic given the same inputs (no external AI/API dependencies).",
+        "Backend persists farm profile data per authenticated user principal (or per session fallback if unauthenticated) using stable storage."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Wire up the frontend screens to the backend APIs using React Query (or equivalent template data-fetching pattern) with loading, empty, and error states, and ensure all user-facing text is in English.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each screen shows a loading state while fetching and an error state if a call fails.",
+        "Home/Monitor/Advisory/Scan/Weather/Alerts use live backend data (or mocked backend data) rather than hardcoded constants in components.",
+        "All labels, headings, helper text, and messages are in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not use WebSockets/Socket.io for real-time; implement periodic polling for “real-time-style” updates.",
+    "Do not rely on external databases or third-party AI services; recommendations and disease detection must be mocked or rule-based within the app/backend.",
+    "Frontend must not modify files under the immutable paths specified by SYSTEM_CONTEXT (compose read-only UI components instead).",
+    "All user-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Implementing true ML-based disease detection or calling external AI/LLM services.",
+    "Integrating real push notifications (use in-app alerts list only).",
+    "Integrating real external weather APIs or IoT sensor vendor APIs (use mocked/stubbed data within backend).",
+    "Building multi-farm team management, roles/permissions, or multi-actor backend architecture."
+  ],
+  "imageRequirements": {
+    "required": [
+      "AgriTech app logo mark in green/earth tones (app-logo.dim_512x512.png)",
+      "Set of 5 simple outlined navigation icons in a consistent style (nav-icons-sprite.dim_1024x256.png)",
+      "Subtle farming-themed background texture/pattern, low contrast (agri-bg-texture.dim_1600x900.png)"
+    ],
+    "edits": []
+  }
+}

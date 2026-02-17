@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Green and earth-tone AgriTech palette */
+        --background: 0.98 0.01 145;
+        --foreground: 0.25 0.02 145;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 145;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 145;
+        
+        /* Primary: Rich green */
+        --primary: 0.45 0.15 145;
+        --primary-foreground: 0.98 0.01 145;
+        
+        /* Secondary: Earth brown */
+        --secondary: 0.65 0.08 65;
+        --secondary-foreground: 0.25 0.02 145;
+        
+        --muted: 0.94 0.01 145;
+        --muted-foreground: 0.55 0.02 145;
+        
+        /* Accent: Fresh lime */
+        --accent: 0.75 0.12 130;
+        --accent-foreground: 0.25 0.02 145;
+        
+        /* Destructive: Warm red */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 145;
+        
+        --border: 0.88 0.01 145;
+        --input: 0.88 0.01 145;
+        --ring: 0.45 0.15 145;
+        
+        /* Chart colors - nature inspired */
+        --chart-1: 0.55 0.18 145;
+        --chart-2: 0.65 0.15 85;
+        --chart-3: 0.70 0.12 180;
+        --chart-4: 0.60 0.10 50;
+        --chart-5: 0.50 0.14 110;
+    }
+
+    .dark {
+        --background: 0.18 0.02 145;
+        --foreground: 0.95 0.01 145;
+        
+        --card: 0.22 0.02 145;
+        --card-foreground: 0.95 0.01 145;
+        
+        --popover: 0.20 0.02 145;
+        --popover-foreground: 0.95 0.01 145;
+        
+        /* Primary: Bright green for dark mode */
+        --primary: 0.65 0.18 145;
+        --primary-foreground: 0.18 0.02 145;
+        
+        /* Secondary: Light earth */
+        --secondary: 0.45 0.08 65;
+        --secondary-foreground: 0.95 0.01 145;
+        
+        --muted: 0.28 0.02 145;
+        --muted-foreground: 0.65 0.02 145;
+        
+        /* Accent: Vibrant lime */
+        --accent: 0.70 0.15 130;
+        --accent-foreground: 0.18 0.02 145;
+        
+        /* Destructive: Bright red */
+        --destructive: 0.60 0.25 25;
+        --destructive-foreground: 0.95 0.01 145;
+        
+        --border: 0.30 0.02 145;
+        --input: 0.30 0.02 145;
+        --ring: 0.65 0.18 145;
+        
+        /* Chart colors - vibrant for dark */
+        --chart-1: 0.60 0.20 145;
+        --chart-2: 0.70 0.18 85;
+        --chart-3: 0.75 0.15 180;
+        --chart-4: 0.65 0.12 50;
+        --chart-5: 0.55 0.16 110;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+    
+    /* Safe area for mobile devices */
+    .safe-area-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}

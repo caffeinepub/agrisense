@@ -1,0 +1,460 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AgriSense mobile-first smart farming dashboard (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Mobile-first app shell with fixed bottom tab navigation (Home, Monitor, Scan, Advisory, Profile) using icon + label and rural-friendly typography.",
+      "acceptanceCriteria": [
+        "On mobile viewport widths, a fixed bottom navigation bar is present with 5 tabs: Home, Monitor, Scan, Advisory, Profile.",
+        "Each tab has an icon and English label; active tab is clearly highlighted.",
+        "Navigation does not exceed 5 tabs and avoids crowded layouts (no dense sidebars or multi-row nav)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app component to host the authenticated/onboarding gate and render the main app shell with exactly 5 bottom tabs (Home/Monitor/Scan/Advisory/Profile)."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Implement a mobile-first shell layout with a fixed bottom tab bar (icon + label), safe-area friendly spacing, and a minimal header area for global indicators."
+        },
+        {
+          "path": "frontend/src/components/BottomTabNav.tsx",
+          "operation": "create",
+          "description": "Implement icon-based bottom navigation UI for the 5 required tabs, including active-state styling and large readable touch targets; use the generated nav icon sprite at frontend/public/assets/generated/nav-icons-sprite.dim_1024x256.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/nav-icons-sprite.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the generated navigation icon sprite asset and ensure it is referenced by the bottom tab navigation."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the created frontend/src/App.tsx and keeps React Query + InternetIdentityProvider wiring intact."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a cohesive AgriTech theme (green/earth tones), consistent typography/spacing, and consistent alert semantics (Green/Orange/Red).",
+      "acceptanceCriteria": [
+        "All screens use a consistent color palette dominated by greens and earth tones (no blue/purple primary theme).",
+        "Typography and spacing are consistent across screens; components look like a single cohesive product.",
+        "Alert colors consistently map to Green=Safe, Orange=Attention, Red=Critical across the app."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling and theme tokens (green/earth tone palette, typography scale, spacing defaults) and define consistent alert color semantics used across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme variables/tokens (via CSS variables usage) to match the AgriTech green/earth-tone primary and ensure consistent typography sizing for mobile-first rural usability."
+        },
+        {
+          "path": "frontend/src/components/ui/AlertBadge.tsx",
+          "operation": "create",
+          "description": "Create a small reusable severity badge component that maps app alert semantics to Green/Orange/Red consistently (and is used by Dashboard, Alerts, and Advisor screens). Use shadcn-ui styling patterns where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/agri-bg-texture.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated subtle farming-themed background texture asset."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Apply the global theme consistently in the shell (background, spacing, typography) and optionally use frontend/public/assets/generated/agri-bg-texture.dim_1600x900.png as a subtle low-contrast background layer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Home (Smart Dashboard) with key metric cards, Farm Health Score, and color-coded alerts.",
+      "acceptanceCriteria": [
+        "Home screen shows at least 5 distinct cards matching the requested categories.",
+        "A Farm Health Score indicator is visible and updates based on available data (mock or computed).",
+        "At least one alert example is shown with the correct color semantics (Green/Orange/Red)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/HomeScreen.tsx",
+          "operation": "create",
+          "description": "Implement the Smart Dashboard UI with cards for Soil Moisture %, Temperature & Humidity, Weather Forecast, Irrigation Alert, and Recommended Crop; include a Farm Health Score indicator and color-coded alert examples."
+        },
+        {
+          "path": "frontend/src/components/DashboardCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable card component for dashboard sections using shadcn-ui Card patterns and the global typography/spacing rules. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch sensors, weather, alerts, and recommendations from the backend actor and expose loading/empty/error states for screens to consume (no hardcoded constants inside screen components)."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the Home tab content to render frontend/src/screens/HomeScreen.tsx."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Live Farm Monitor screen with real-time-style polling, last-updated timestamps, and progress/chart visualizations.",
+      "acceptanceCriteria": [
+        "Monitor screen displays sensor readings with a visible last-updated timestamp.",
+        "Sensor readings are visualized using progress bars and/or simple charts.",
+        "Data refresh behavior is implemented via polling (not websockets) and is visible via timestamp changes when online."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/MonitorScreen.tsx",
+          "operation": "create",
+          "description": "Implement the Live Farm Monitor UI showing sensor readings (soil moisture, temperature, humidity), progress bars/simple charts, and a visible last-updated timestamp."
+        },
+        {
+          "path": "frontend/src/components/MetricProgress.tsx",
+          "operation": "create",
+          "description": "Create a simple metric visualization component (progress bar + label + value + status color) suitable for rural usability and used on Monitor (and optionally Home)."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "modify",
+          "description": "Add/adjust polling behavior for sensor reads using React Query refetch intervals when online; expose last-fetched timestamps for UI display."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the Monitor tab content to render frontend/src/screens/MonitorScreen.tsx."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "AI Crop Recommendation screen with advisory inputs and result card after submission, including basic validation.",
+      "acceptanceCriteria": [
+        "All required input fields are present and usable on mobile.",
+        "Submitting the form displays an output card with Best Crop, Suitability Score (%), Expected Yield, and Risk Level.",
+        "Validation prevents empty submission (at minimum, Soil Type and Season must be selected)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/advisory/CropRecommendationPanel.tsx",
+          "operation": "create",
+          "description": "Create the crop recommendation form UI (Soil Type dropdown, Water Availability, Season, Land Size) and show a result card (Best Crop, Suitability Score, Expected Yield, Risk Level) after submission."
+        },
+        {
+          "path": "frontend/src/screens/AdvisoryScreen.tsx",
+          "operation": "create",
+          "description": "Implement the Advisory tab container with an internal, minimal sub-navigation to access Crop Recommendation (REQ-5) and other advisory panels without adding extra bottom tabs."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriMutations.ts",
+          "operation": "create",
+          "description": "Add React Query mutations for advisory actions (crop recommendation, irrigation recommendation, disease scan) with loading and error handling to be consumed by advisory panels."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the Advisory tab content to render frontend/src/screens/AdvisoryScreen.tsx and ensure the Crop Recommendation panel is reachable from within the Advisory tab."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Disease Detection (Scan) screen with upload + camera capture support and mocked/backend-provided analysis results with states.",
+      "acceptanceCriteria": [
+        "Scan screen supports selecting an image from device storage and provides camera capture on supported browsers/devices.",
+        "After analysis (mocked or backend-provided), results show Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures in English.",
+        "UI handles the empty state (no image selected) and loading state (analysis in progress)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/ScanScreen.tsx",
+          "operation": "create",
+          "description": "Implement the Scan screen with image picker and camera capture flow, plus empty/loading/result states displaying Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures."
+        },
+        {
+          "path": "frontend/src/components/CameraCapture.tsx",
+          "operation": "create",
+          "description": "Use the camera component hook (useCamera from the selected camera component) to provide camera preview, capture button, and error handling; ensure non-collapsing responsive preview. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriMutations.ts",
+          "operation": "modify",
+          "description": "Wire a disease scan mutation that triggers analysis from the backend actor and returns results for rendering in the Scan screen with proper loading/error UX."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the Scan tab content to render frontend/src/screens/ScanScreen.tsx."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Smart Irrigation Advisor screen with recommendation messaging based on sensor/weather, including a no-irrigation message and severity semantics.",
+      "acceptanceCriteria": [
+        "Irrigation screen displays a primary recommendation message and supporting details (e.g., reason and timeframe).",
+        "When conditions indicate no irrigation, the exact example phrasing (or a very close English equivalent) is shown.",
+        "Recommendation severity uses the same Green/Orange/Red semantics as the rest of the app."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/advisory/IrrigationAdvisorPanel.tsx",
+          "operation": "create",
+          "description": "Implement the irrigation advisor panel showing a primary recommendation message, timeframe/reason details, and severity using the shared alert semantics (Green/Orange/Red), including the “Irrigation not required for the next 48 hours.” message when applicable."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriMutations.ts",
+          "operation": "modify",
+          "description": "Add an irrigation recommendation mutation using backend data inputs (derived from sensors/weather and/or farm profile) and expose loading/error states."
+        },
+        {
+          "path": "frontend/src/screens/AdvisoryScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the Advisory sub-navigation so the Irrigation Advisor panel is reachable within the Advisory tab."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Weather Intelligence screen with 7-day forecast, extreme highlights, and actionable advice.",
+      "acceptanceCriteria": [
+        "Weather screen displays a 7-day forecast list/grid with day, condition, and key values (e.g., high/low temps and precipitation).",
+        "Extreme conditions are visually highlighted (e.g., heat, heavy rain, storms).",
+        "At least one actionable advice card/list is produced from forecast data in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/advisory/WeatherIntelligencePanel.tsx",
+          "operation": "create",
+          "description": "Implement a 7-day forecast layout with visual highlighting for extreme conditions and an actionable advice section derived from the forecast data."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "modify",
+          "description": "Add a weather forecast query hook with loading/empty/error states and cache support for offline rendering."
+        },
+        {
+          "path": "frontend/src/screens/AdvisoryScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the Advisory sub-navigation so the Weather Intelligence panel is reachable within the Advisory tab."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Alerts Center screen with notification-style list, required example alerts, and severity coloring.",
+      "acceptanceCriteria": [
+        "Alerts screen displays a list styled like notifications (title, brief description, timestamp).",
+        "The three example alert types are present in sample/mock data.",
+        "Each alert item shows severity via color and/or icon consistent with the app alert system."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/advisory/AlertsCenterPanel.tsx",
+          "operation": "create",
+          "description": "Implement the Alerts Center panel showing a push-notification-style list with severity visuals and English content; ensure the mock/live data includes “High fungal risk”, “Heavy rain warning”, and “Ideal sowing window” examples if backend returns none."
+        },
+        {
+          "path": "frontend/src/components/AlertListItem.tsx",
+          "operation": "create",
+          "description": "Create a reusable notification-style alert list item component using shared severity semantics (Green/Orange/Red) for consistent rendering across the app."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "modify",
+          "description": "Add an alerts query hook and integrate optional fallback sample alerts only for empty states (not as hardcoded UI constants)."
+        },
+        {
+          "path": "frontend/src/screens/AdvisoryScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the Advisory sub-navigation so the Alerts Center panel is reachable within the Advisory tab."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Onboarding flow for Farm Profile on first use, with view/edit under Profile tab.",
+      "acceptanceCriteria": [
+        "On first load (no saved profile), the user is routed into onboarding and cannot access the main tabs until completing or skipping explicitly.",
+        "Farm profile fields can be saved and later edited from Profile.",
+        "Profile shows a clear summary of the current farm profile in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/OnboardingScreen.tsx",
+          "operation": "create",
+          "description": "Create a mobile-first onboarding flow to capture Farm Profile fields (farm name, location, primary crop, land size, soil type, irrigation type) with save and explicit skip controls."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "create",
+          "description": "Implement the Profile tab screen to show a clear Farm Profile summary in English and provide an edit mode to update the same fields."
+        },
+        {
+          "path": "frontend/src/hooks/useFarmProfile.ts",
+          "operation": "create",
+          "description": "Add a focused hook to load/save the farm profile via backend actor calls and expose state (hasProfile, isLoading, isSaving, errors) for gating onboarding and enabling edit."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add first-use gating: if authenticated and no saved farm profile exists, show onboarding and block access to the main tab shell until completion or explicit skip."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the Profile tab content to render frontend/src/screens/ProfileScreen.tsx."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Offline indicator (connectivity + freshness) and local caching of latest data for key screens.",
+      "acceptanceCriteria": [
+        "A visible indicator shows Online vs Offline state and a last-synced timestamp.",
+        "When the browser is offline, the app continues to render the last-known dashboard/monitor/weather/alerts values from local cache (with a clear offline state).",
+        "When connectivity is restored, data refreshes and last-synced updates."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useConnectivity.ts",
+          "operation": "create",
+          "description": "Implement a connectivity hook based on browser online/offline events and expose online state plus timestamps for last successful sync."
+        },
+        {
+          "path": "frontend/src/utils/localCache.ts",
+          "operation": "create",
+          "description": "Implement a small local cache utility (e.g., localStorage-backed) to store last-known values for sensors, alerts, and weather, including a last-synced timestamp."
+        },
+        {
+          "path": "frontend/src/components/OfflineIndicator.tsx",
+          "operation": "create",
+          "description": "Add a visible Online/Offline + “Last synced: …” indicator component to be displayed in the app shell."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "modify",
+          "description": "Integrate local caching: write successful query results to local cache; when offline, bootstrap React Query initial data from cache for dashboard/monitor/weather/alerts so screens render last-known values."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire the OfflineIndicator into the shell so it is visible across main tabs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Voice assistant floating action button using on-device browser speech capabilities to navigate tabs and fill an advisory field.",
+      "acceptanceCriteria": [
+        "A persistent voice assistant button is available from the main app shell.",
+        "Tapping toggles listening state with clear UI feedback.",
+        "At minimum, voice commands support navigating to Home/Monitor/Scan/Advisory/Profile and filling at least one advisory input field (e.g., Season)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useVoiceAssistant.ts",
+          "operation": "create",
+          "description": "Implement a hook wrapping browser speech recognition to start/stop listening, expose listening state, parse a small set of supported commands, and surface recognition errors in English."
+        },
+        {
+          "path": "frontend/src/components/VoiceAssistantFab.tsx",
+          "operation": "create",
+          "description": "Create a floating action button component to toggle voice listening with clear visual feedback; wire it into the app shell. Use shadcn-ui button styling patterns where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add command handlers to navigate between the 5 main tabs and provide a shared mechanism to push recognized values into at least one advisory field (Season)."
+        },
+        {
+          "path": "frontend/src/screens/advisory/CropRecommendationPanel.tsx",
+          "operation": "modify",
+          "description": "Accept voice-driven updates for at least the Season field (e.g., via props or shared state) so a supported voice command can populate it."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Render the persistent VoiceAssistantFab in the main app shell so it is available across tabs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Wire all screens to backend via React Query with loading/empty/error states and English-only UI text.",
+      "acceptanceCriteria": [
+        "Each screen shows a loading state while fetching and an error state if a call fails.",
+        "Home/Monitor/Advisory/Scan/Weather/Alerts use live backend data (or mocked backend data) rather than hardcoded constants in components.",
+        "All labels, headings, helper text, and messages are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAgriQueries.ts",
+          "operation": "modify",
+          "description": "Ensure query hooks exist for sensors, alerts, and weather using the existing actor hook, with explicit loading/empty/error states and English error messages."
+        },
+        {
+          "path": "frontend/src/hooks/useAgriMutations.ts",
+          "operation": "modify",
+          "description": "Ensure mutations exist for crop recommendation, irrigation recommendation, and disease analysis using the existing actor hook, with explicit loading/error states and English messages."
+        },
+        {
+          "path": "frontend/src/screens/HomeScreen.tsx",
+          "operation": "modify",
+          "description": "Replace any UI-local constants with backend-fed React Query data; add loading/empty/error states and ensure English-only copy."
+        },
+        {
+          "path": "frontend/src/screens/MonitorScreen.tsx",
+          "operation": "modify",
+          "description": "Use React Query data with polling and add explicit loading/empty/error states; ensure timestamps update visibly when online."
+        },
+        {
+          "path": "frontend/src/screens/ScanScreen.tsx",
+          "operation": "modify",
+          "description": "Use React Query mutation for analysis and add empty/loading/error/result states; ensure all user-facing text is English."
+        },
+        {
+          "path": "frontend/src/screens/AdvisoryScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure all advisory panels (Crop/Irrigation/Weather/Alerts) are wired to React Query hooks/mutations with consistent states and English text."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Load and save profile via React Query-backed hooks with clear loading/saving/error states and English-only UI copy."
+        },
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "create",
+          "description": "Use the selected authorization component’s frontend guidance to require login before showing application data, and clear React Query caches on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate AuthGate so unauthenticated users are prompted to log in before accessing any application data; ensure logout clears cached data (including cached farm profile)."
+        },
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated AgriSense logo asset and reference it in the app shell header/login/onboarding surfaces as appropriate."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Render the generated logo at frontend/public/assets/generated/app-logo.dim_512x512.png in a minimal header area and ensure all global user-facing text remains English."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI-powered, mobile-first Smart Farming app for farmers featuring a unified dashboard with real-time sensor monitoring, crop advisory, disease detection via image upload/capture, smart irrigation guidance, weather intelligence, and an alerts center; designed with a clean modern green/earth-tone UI and bottom-tab navigation.",
+  "architectural_notes": [
+    "Mobile-first UI optimized for rural usability: large readable fonts, minimal clutter, icon-based navigation.",
+    "Visual language: clean professional AgriTech look using green and earth-tone colors.",
+    "Alert severity scheme: Green=Safe, Orange=Attention, Red=Critical.",
+    "Real-time sensor views should display data freshness (last updated timestamp) and simple visualizations (progress bars/charts)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- AgriTech app logo mark in green/earth tones (app-logo.dim_512x512.png)\n- Set of 5 simple outlined navigation icons in a consistent style (nav-icons-sprite.dim_1024x256.png)\n- Subtle farming-themed background texture/pattern, low contrast (agri-bg-texture.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-mobile-first-app-shell-with-bottom-tab-navigation-containing-exactly-these-tabs-home-monitor-scan-advisory-profile-use-icon-based-navigation-and-keep-the-ui-minimal-with-large-readable-typography-suitable-for-rural-usability",
+      "title": "Implement a mobile-first app shell with bottom tab navigation containing exactly these tabs: Home, Monitor, Scan, Advisory, Profile. Use icon-based navigation and keep the UI minimal with large, readable typography suitable for rural usability.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-modern-agritech-visual-theme-across-all-screens-using-green-and-earth-tone-colors-clean-spacing-and-a-professional-product-like-feel-not-a-student-project-aesthetic",
+      "title": "Apply a cohesive, modern AgriTech visual theme across all screens using green and earth-tone colors, clean spacing, and a professional product-like feel (not a student-project aesthetic).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-smart-dashboard-home-screen-showing-cards-for-soil-moisture-temperature-humidity-weather-forecast-irrigation-alert-and-recommended-crop-plus-a-clear-farm-health-score-indicator-and-color-coded-alerts-green-orange-red",
+      "title": "Create the Smart Dashboard (Home) screen showing cards for Soil Moisture %, Temperature & Humidity, Weather Forecast, Irrigation Alert, and Recommended Crop, plus a clear “Farm Health Score” indicator and color-coded alerts (Green/Orange/Red).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-live-farm-monitor-screen-with-a-real-time-style-sensor-layout-that-displays-last-updated-timestamps-and-uses-simple-charts-or-progress-bars-for-key-metrics-e-g-soil-moisture-temperature-humidity",
+      "title": "Create the Live Farm Monitor screen with a real-time-style sensor layout that displays last updated timestamps and uses simple charts or progress bars for key metrics (e.g., soil moisture, temperature, humidity).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-ai-crop-recommendation-screen-with-input-fields-for-soil-type-dropdown-water-availability-season-and-land-size-and-render-an-output-card-showing-best-crop-suitability-score-expected-yield-and-risk-level-after-submission",
+      "title": "Create the AI Crop Recommendation screen with input fields for Soil Type (dropdown), Water Availability, Season, and Land Size, and render an output card showing Best Crop, Suitability Score (%), Expected Yield, and Risk Level after submission.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-disease-detection-scan-screen-allowing-users-to-upload-an-image-or-capture-a-photo-device-camera-when-supported-display-disease-name-confidence-level-treatment-suggestions-and-preventive-measures-for-the-analyzed-image",
+      "title": "Create the Disease Detection (Scan) screen allowing users to upload an image or capture a photo (device camera when supported). Display Disease Name, Confidence Level, Treatment Suggestions, and Preventive Measures for the analyzed image.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-smart-irrigation-advisor-screen-showing-irrigation-recommendations-derived-from-soil-moisture-and-weather-including-an-alert-message-such-as-irrigation-not-required-for-the-next-48-hours-when-applicable",
+      "title": "Create the Smart Irrigation Advisor screen showing irrigation recommendations derived from soil moisture and weather, including an alert message such as “Irrigation not required for the next 48 hours.” when applicable.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-weather-intelligence-screen-with-a-7-day-forecast-layout-highlight-extreme-conditions-and-translate-forecasts-into-actionable-advice-e-g-rain-warnings-heat-precautions",
+      "title": "Create the Weather Intelligence screen with a 7-day forecast layout, highlight extreme conditions, and translate forecasts into actionable advice (e.g., rain warnings, heat precautions).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-alerts-center-screen-showing-a-push-notification-style-list-of-alerts-including-examples-such-as-high-fungal-risk-heavy-rain-warning-and-ideal-sowing-window-and-support-alert-severity-coloring-green-orange-red",
+      "title": "Create the Alerts Center screen showing a push-notification-style list of alerts including examples such as “High fungal risk”, “Heavy rain warning”, and “Ideal sowing window”, and support alert severity coloring (Green/Orange/Red).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-onboarding-flow-that-runs-on-first-use-to-set-up-a-farm-profile-farm-name-location-text-field-primary-crop-land-size-soil-type-irrigation-type-and-expose-the-farm-profile-for-viewing-editing-under-the-profile-tab",
+      "title": "Implement an onboarding flow that runs on first use to set up a Farm Profile (farm name, location text field, primary crop, land size, soil type, irrigation type), and expose the Farm Profile for viewing/editing under the Profile tab.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-offline-data-indicator-in-the-app-shell-that-reflects-connectivity-and-data-freshness-e-g-online-offline-plus-last-synced-and-cache-the-most-recent-fetched-data-locally-so-key-screens-still-show-the-last-known-values-when-offline",
+      "title": "Add an offline data indicator in the app shell that reflects connectivity and data freshness (e.g., Online/Offline plus “Last synced: …”), and cache the most recent fetched data locally so key screens still show the last-known values when offline.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-voice-assistant-button-floating-action-button-that-enables-basic-hands-free-interaction-using-on-device-browser-speech-capabilities-start-stop-listening-and-populate-relevant-fields-or-navigate-to-key-tabs-using-a-small-set-of-supported-voice-commands",
+      "title": "Add a voice assistant button (floating action button) that enables basic hands-free interaction using on-device browser speech capabilities: start/stop listening and populate relevant fields or navigate to key tabs using a small set of supported voice commands.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-up-the-frontend-screens-to-the-backend-apis-using-react-query-or-equivalent-template-data-fetching-pattern-with-loading-empty-and-error-states-and-ensure-all-user-facing-text-is-in-english",
+      "title": "Wire up the frontend screens to the backend APIs using React Query (or equivalent template data-fetching pattern) with loading, empty, and error states, and ensure all user-facing text is in English.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Smart Dashboard (Home) with sensor/weather/crop cards, Farm Health Score, and color-coded alerts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Live Farm Monitor screen with real-time sensor data, last-updated timestamp, and simple charts/progress bars",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "AI Crop Recommendation screen with input form and output card (best crop, suitability, expected yield, risk)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Disease Detection feature to upload/capture crop image and return disease name, confidence, and guidance (treatment/prevention)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Smart Irrigation Advisor that recommends irrigation actions based on soil moisture and weather (e.g., 48-hour guidance)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Weather Intelligence screen with 7-day forecast, extreme condition highlights, and actionable advice",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Alerts Center with push-notification style list for farm risks and opportunities (e.g., fungal risk, heavy rain, sowing window)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Bottom navigation with 4–5 tabs: Home, Monitor, Scan, Advisory, Profile",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Onboarding flow for farm profile setup",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Voice assistant button for hands-free interaction",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Offline data indicator to show connectivity/data freshness status",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Implement a single Motoko backend actor that provides typed APIs for: reading current sensor metrics, listing alerts, returning a 7-day weather forecast, generating an irrigation recommendation, generating a crop recommendation from the advisory inputs, storing/loading a farm profile, and accepting a disease-scan request (returning a mocked analysis result).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AgriSense",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
